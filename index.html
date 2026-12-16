@@ -53,7 +53,7 @@
     .site-header { padding: 1.25rem 0; }
     .site-header .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between; }
     .header-right { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
-    .brand { font-weight: 800; font-size: 1.2rem; text-decoration: none; }
+    .brand { font-weight: 800; font-size: 1.5rem; text-decoration: none; }
     .nav { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; font-weight: 500; }
 
     /* Botones */
@@ -85,6 +85,7 @@
 
     .sandbox { border: 2px solid var(--text); border-radius: 12px; overflow: hidden; }
     .sandbox canvas { display: block; width: 100%; height: 300px; cursor: pointer; touch-action: manipulation; }
+    .sandbox canvas:focus-visible { outline: 3px solid var(--amber); outline-offset: -3px; }
     .sandbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.9rem; border-top: 2px solid var(--text); font-size: 0.95rem; }
     .sandbox-bar .btn { padding: 0.35rem 0.9rem; border-width: 2px; }
 
@@ -117,6 +118,7 @@
     @media (max-width: 800px) {
       .hero .wrap, .project, .about { grid-template-columns: 1fr; }
       .project-shot img { min-height: 200px; }
+      .sandbox canvas { height: 240px; }
     }
   </style>
 </head>
@@ -153,45 +155,54 @@
         </div>
 
         <!-- Mini simulación de física: guiño a tu perfil de ingeniero mecánico -->
+        <div class="sandbox">
+          <canvas id="sandbox-canvas" role="button" tabindex="0" aria-label="Physics demo: drop a new shape" data-i18n-label="sandbox_label"></canvas>
+          <div class="sandbox-bar">
+            <span data-i18n="sandbox_hint">Click or tap to drop a shape</span>
+            <button type="button" class="btn" id="sandbox-toggle">Pause</button>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Proyecto 1 -->
-    <section class="block" id="proyectos">
+      <!-- Proyecto 1 -->
+    <section class="block">
       <div class="wrap">
-        <h2>Corre Tanque</h2>
+        <h2>H-EROE</h2>
 
         <article class="project">
           <figure class="project-shot">
-            <img src="assets/mundocompleto.png" alt="Screenshot of Corre Tanque" data-i18n-alt="shot_corre_tanque" width="640" height="400">
+            <img src="assets/h-eroe.png" alt="Screenshot of H-EROE" data-i18n-alt="shot_heroe" width="640" height="400">
           </figure>
 
           <div class="project-body">
             <h3 data-i18n="description">Description</h3>
-            <p data-i18n="desc_corre_tanque">Your main goal is to shoot down the airplane while dodging obstacles along the road.</p>
+            <p data-i18n="desc_heroe">3D mission-based action game with office humor: an underfunded superhero agency against the cyborgs of Dr. Cero.</p>
 
             <div>
               <p class="does-title" data-i18n="tasks">Tasks completed</p>
               <ul class="does">
-                <li data-i18n="task_player">Player movement</li>
+                <li data-i18n="task_enemies">Enemy programming</li>
+                <li data-i18n="task_navmesh">NavMesh pathfinding</li>
                 <li data-i18n="task_ai">Enemy AI</li>
-                <li data-i18n="task_collisions">Collision detection</li>
-                <li data-i18n="task_world">World design</li>
               </ul>
             </div>
 
             <ul class="tags" aria-label="Technologies" data-i18n-label="tech_label">
               <li>Unity</li>
               <li>C#</li>
+              <li>NavMesh</li>
             </ul>
 
             <div class="btn-row" style="margin-top: auto;">
-              <a class="btn btn-primary" href="https://github.com/Rich940813/ProyectoCarro" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
+              <a class="btn btn-primary" href="https://juandaara.itch.io/h-eroe" target="_blank" rel="noopener" data-i18n="play_itch">Play on itch.io</a>
+              <a class="btn" href="https://github.com/JuanGV95/GenFinalProyectCh13" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
             </div>
           </div>
         </article>
       </div>
     </section>
+    
 
     <!-- Proyecto 2 -->
     <section class="block">
@@ -223,7 +234,8 @@
             </ul>
 
             <div class="btn-row" style="margin-top: auto;">
-              <a class="btn btn-primary" href="https://github.com/ZyanTG/GameJam_2Gen" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
+              <a class="btn btn-primary" href="https://zyantg.itch.io/magiflux" target="_blank" rel="noopener" data-i18n="play_itch">Play on itch.io</a>
+              <a class="btn" href="https://github.com/ZyanTG/GameJam_2Gen" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
             </div>
           </div>
         </article>
@@ -260,7 +272,49 @@
             </ul>
 
             <div class="btn-row" style="margin-top: auto;">
-              <a class="btn btn-primary" href="https://github.com/Rich940813/GameJAM1" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
+              <a class="btn btn-primary" href="https://chueki.itch.io/perdido-en-la-selva" target="_blank" rel="noopener" data-i18n="play_itch">Play on itch.io</a>
+              <a class="btn" href="https://github.com/Rich940813/GameJAM1" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  
+
+    <!-- Proyecto 4 -->
+    <section class="block" id="proyectos">
+      <div class="wrap">
+        <h2>Corre Tanque</h2>
+
+        <article class="project">
+          <figure class="project-shot">
+            <img src="assets/mundocompleto.png" alt="Screenshot of Corre Tanque" data-i18n-alt="shot_corre_tanque" width="640" height="400">
+          </figure>
+
+          <div class="project-body">
+            <h3 data-i18n="description">Description</h3>
+            <p data-i18n="desc_corre_tanque">Your main goal is to shoot down the airplane while dodging obstacles along the road.</p>
+
+            <div>
+              <p class="does-title" data-i18n="tasks">Tasks completed</p>
+              <ul class="does">
+                <li data-i18n="task_player">Player movement</li>
+                <li data-i18n="task_ai">Enemy AI</li>
+                <li data-i18n="task_collisions">Collision detection</li>
+                <li data-i18n="task_world">World design</li>
+              </ul>
+            </div>
+
+            <ul class="tags" aria-label="Technologies" data-i18n-label="tech_label">
+              <li>Unity</li>
+              <li>C#</li>
+            </ul>
+
+            <div class="btn-row" style="margin-top: auto;">
+              <a class="btn" href="https://github.com/Rich940813/ProyectoCarro" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
+              <!-- Cuando Corre Tanque tenga versión jugable, quita los comentarios y pon su enlace:
+              <a class="btn btn-primary" href="https://TU-USUARIO.itch.io/corre-tanque" target="_blank" rel="noopener" data-i18n="play_itch">Play on itch.io</a> -->
             </div>
           </div>
         </article>
@@ -366,7 +420,19 @@
       contact_title:     { en: "Let’s talk", es: "Hablemos" },
       contact_text:      { en: "If you have an opportunity or an internship, or you’d like to give me feedback on my games, write to me.",
                            es: "Si tienes una oportunidad, una práctica o quieres darme feedback sobre mis juegos, escríbeme." },
-      email_label:       { en: "Email:", es: "Correo:" }
+      email_label:       { en: "Email:", es: "Correo:" },
+
+      play_itch:         { en: "Play on itch.io", es: "Jugar en itch.io" },
+      desc_heroe:        { en: "3D mission-based action game with office humor: an underfunded superhero agency against the cyborgs of Dr. Cero.",
+                           es: "Juego de acción 3D por misiones con humor de oficina: una agencia de superhéroes sin presupuesto contra los ciborgs del Dr. Cero." },
+      shot_heroe:        { en: "Screenshot of H-EROE", es: "Captura de H-EROE" },
+      task_enemies:      { en: "Enemy programming", es: "Programación de enemigos" },
+      task_navmesh:      { en: "NavMesh pathfinding", es: "Navegación con NavMesh" },
+
+      sandbox_hint:      { en: "Click or tap to drop a shape", es: "Haz clic o toca para soltar una figura" },
+      sandbox_label:     { en: "Physics demo: drop a new shape", es: "Demo de física: soltar una nueva figura" },
+      sandbox_pause:     { en: "Pause", es: "Pausar" },
+      sandbox_resume:    { en: "Resume", es: "Reanudar" }
     };
 
     const toggle = document.getElementById("lang-toggle");
@@ -402,6 +468,7 @@
       toggle.lang = next;
       toggle.setAttribute("aria-label", next === "es" ? "Cambiar a español" : "Switch to English");
       toggle.dataset.next = next;
+      updateSandboxLabel();
 
       try { localStorage.setItem("lang", lang); } catch (e) { /* sin almacenamiento: no pasa nada */ }
     }
@@ -409,6 +476,124 @@
     toggle.addEventListener("click", function () {
       applyLang(toggle.dataset.next);
     });
+
+    // ---------------------------------------------------------------
+    // Simulación de física de la portada: círculos con gravedad y choques.
+    // Se detiene sola si la pestaña no se ve o la sección sale de pantalla.
+    // ---------------------------------------------------------------
+    var cv = document.getElementById("sandbox-canvas");
+    var ctx = cv.getContext("2d");
+    var pauseBtn = document.getElementById("sandbox-toggle");
+    var css = getComputedStyle(document.documentElement);
+    var AMBER = css.getPropertyValue("--amber").trim();
+    var PAPER = css.getPropertyValue("--paper").trim();
+    var GRAVITY = 900, BOUNCE = 0.75, MAX_BODIES = 26;
+    var W = 0, H = 0, bodies = [], inView = true, rafId = null, last = 0;
+    // Con "reducir animaciones" activado en el dispositivo, arranca en pausa
+    var paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function addBody(x, y) {
+      var r = 12 + Math.random() * 14;
+      bodies.push({ x: x, y: y, r: r, m: r * r, vx: (Math.random() - 0.5) * 240, vy: 0, kind: bodies.length % 3 });
+      if (bodies.length > MAX_BODIES) bodies.shift();
+    }
+
+    function step(dt) {
+      var i, j, a, b;
+      for (i = 0; i < bodies.length; i++) {
+        a = bodies[i];
+        a.vy += GRAVITY * dt; a.x += a.vx * dt; a.y += a.vy * dt;
+        if (a.x < a.r) { a.x = a.r; a.vx = Math.abs(a.vx) * BOUNCE; }
+        if (a.x > W - a.r) { a.x = W - a.r; a.vx = -Math.abs(a.vx) * BOUNCE; }
+        if (a.y > H - a.r) {
+          a.y = H - a.r;
+          a.vy = a.vy > 60 ? -a.vy * BOUNCE : 0;
+          a.vx *= 1 - Math.min(1, 2 * dt); // fricción con el suelo
+        }
+      }
+      for (i = 0; i < bodies.length; i++) {
+        for (j = i + 1; j < bodies.length; j++) {
+          a = bodies[i]; b = bodies[j];
+          var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy), gap = a.r + b.r;
+          if (d === 0 || d >= gap) continue;
+          var nx = dx / d, ny = dy / d, ia = 1 / a.m, ib = 1 / b.m, sum = ia + ib, push = gap - d;
+          a.x -= nx * push * ia / sum; a.y -= ny * push * ia / sum;
+          b.x += nx * push * ib / sum; b.y += ny * push * ib / sum;
+          var rv = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (rv < 0) {
+            var imp = -(1 + (rv < -40 ? BOUNCE : 0)) * rv / sum;
+            a.vx -= imp * nx * ia; a.vy -= imp * ny * ia;
+            b.vx += imp * nx * ib; b.vy += imp * ny * ib;
+          }
+        }
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      // Cuadrícula tenue, como papel de ingeniería
+      ctx.globalAlpha = 0.1; ctx.strokeStyle = PAPER; ctx.lineWidth = 1; ctx.beginPath();
+      for (var gx = 30; gx < W; gx += 30) { ctx.moveTo(gx + 0.5, 0); ctx.lineTo(gx + 0.5, H); }
+      for (var gy = H - 30; gy > 0; gy -= 30) { ctx.moveTo(0, gy + 0.5); ctx.lineTo(W, gy + 0.5); }
+      ctx.stroke(); ctx.globalAlpha = 1;
+      bodies.forEach(function (b) {
+        ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        if (b.kind === 1) { ctx.lineWidth = 3; ctx.strokeStyle = PAPER; ctx.stroke(); }
+        else { ctx.fillStyle = b.kind === 0 ? AMBER : PAPER; ctx.fill(); }
+      });
+    }
+
+    function tick(now) {
+      var dt = Math.min((now - last) / 1000, 1 / 30);
+      last = now;
+      step(dt / 2); step(dt / 2); draw();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+      var run = !paused && inView && !document.hidden;
+      if (run && !rafId) { last = performance.now(); rafId = requestAnimationFrame(tick); }
+      if (!run && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+
+    function settle() { for (var i = 0; i < 400; i++) step(1 / 120); draw(); }
+
+    function resize() {
+      var dpr = window.devicePixelRatio || 1;
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bodies.forEach(function (b) { b.x = Math.min(Math.max(b.x, b.r), W - b.r); b.y = Math.min(b.y, H - b.r); });
+      draw();
+    }
+
+    function updateSandboxLabel() {
+      pauseBtn.textContent = t(paused ? "sandbox_resume" : "sandbox_pause", document.documentElement.lang);
+    }
+
+    cv.addEventListener("pointerdown", function (e) {
+      var box = cv.getBoundingClientRect();
+      addBody(e.clientX - box.left, e.clientY - box.top);
+      if (paused) settle();
+    });
+    cv.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        addBody(Math.random() * W, 20);
+        if (paused) settle();
+      }
+    });
+    pauseBtn.addEventListener("click", function () { paused = !paused; updateSandboxLabel(); sync(); });
+    document.addEventListener("visibilitychange", sync);
+    window.addEventListener("resize", resize);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; sync(); }).observe(cv);
+    }
+
+    resize();
+    for (var k = 0; k < 7; k++) addBody(Math.random() * W, Math.random() * H * 0.5);
+    if (paused) settle();
+    sync();
 
     // Al cargar: usa el idioma guardado; si no hay, inglés
     var saved = null;
