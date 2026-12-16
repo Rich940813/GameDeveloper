@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- EDITAR: tu nombre y una frase corta para el título de la pestaña y Google -->
-  <title>Richard Arenas - Programador de videojuegos</title>
-  <meta name="description" content="Portafolio de Richard Arenas, Diseñador de videojuegos con Unity y C#.">
+  <!-- El texto visible en inglés y español vive en el diccionario de JavaScript al final del archivo -->
+  <title>Richard Arenas - Game programmer</title>
+  <meta name="description" data-i18n-content="meta_desc" content="Portfolio of Richard Arenas, game developer with Unity and C#.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,20 +13,18 @@
 
   <style>
     /* Paleta de 3 colores: azul tinta + ámbar (complementarios) + gris papel (neutro).
-       En modo oscuro solo se intercambian fondo y texto; los colores son los mismos. */
+       El fondo es siempre el azul tinta y el texto el gris papel, sin importar
+       si el dispositivo del visitante está en modo claro u oscuro. */
     :root {
-      color-scheme: light dark;
+      color-scheme: dark;
       --ink: #1B2B4B;
       --amber: #E8963A;
       --paper: #F4F5F8;
 
-      --bg: var(--paper);
-      --text: var(--ink);
+      --bg: var(--ink);
+      --text: var(--paper);
       --muted: color-mix(in srgb, var(--text) 72%, var(--bg));
       --line: color-mix(in srgb, var(--text) 20%, var(--bg));
-    }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg: var(--ink); --text: var(--paper); }
     }
 
     * { box-sizing: border-box; }
@@ -54,6 +52,7 @@
     /* Cabecera */
     .site-header { padding: 1.25rem 0; }
     .site-header .wrap { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; align-items: center; justify-content: space-between; }
+    .header-right { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; }
     .brand { font-weight: 800; font-size: 1.2rem; text-decoration: none; }
     .nav { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; font-weight: 500; }
 
@@ -74,6 +73,9 @@
     .btn-primary { background: var(--amber); border-color: var(--amber); color: var(--ink); }
     .btn-primary:hover { background: var(--amber); border-color: var(--text); }
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+
+    /* Botón de idioma */
+    .lang-btn { padding: 0.35rem 0.9rem; font-size: 0.95rem; }
 
     /* Inicio */
     .hero { padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(3rem, 8vw, 5.5rem); }
@@ -96,9 +98,11 @@
     .project-shot img { display: block; width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
     .project-body { padding: clamp(1.25rem, 3vw, 2rem); display: flex; flex-direction: column; gap: 1rem; }
     .project-body h3 { font-size: 1.6rem; font-weight: 700; }
+    .does-title { font-weight: 700; margin-bottom: 0.35rem; }
     .project-body ul.does { margin: 0; padding-left: 1.2rem; color: var(--muted); }
     .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
     .tags li { border: 1.5px solid var(--text); border-radius: 999px; padding: 0.15rem 0.8rem; font-size: 0.92rem; }
+    .project + .project { margin-top: 1.5rem; }
 
     /* Sobre mí */
     .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); }
@@ -120,15 +124,18 @@
 
   <header class="site-header">
     <div class="wrap">
-      <!-- EDITAR: tu nombre -->
       <a class="brand" href="#inicio">Richard Arenas</a>
-      <nav aria-label="Principal">
-        <ul class="nav">
-          <li><a href="#proyecto">Proyecto</a></li>
-          <li><a href="#sobre-mi">Sobre mí</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </nav>
+      <div class="header-right">
+        <nav aria-label="Main" data-i18n-label="nav_label">
+          <ul class="nav">
+            <li><a href="#proyectos" data-i18n="nav_projects">Projects</a></li>
+            <li><a href="#sobre-mi" data-i18n="nav_about">About me</a></li>
+            <li><a href="#contacto" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+        <!-- Botón de idioma: muestra el idioma al que vas a cambiar -->
+        <button type="button" class="btn lang-btn" id="lang-toggle" lang="es" aria-label="Cambiar a español">Español</button>
+      </div>
     </div>
   </header>
 
@@ -137,165 +144,145 @@
     <section class="hero">
       <div class="wrap">
         <div>
-          <!-- EDITAR: titular y presentación -->
-          <h1>Diseñador de videojuegos en unity y C#.</h1>
-          <p class="hero-text">Estoy empezando en la industria y construyo mis proyectos con Unity y C#. Me interesa todo lo que tiene que ver con física, movimiento y cómo se siente jugar.</p>
+          <h1 data-i18n="hero_title">Game designer with Unity and C#.</h1>
+          <p class="hero-text" data-i18n="hero_text">I’m just starting out in the industry and I build my projects with Unity and C#. I’m interested in everything related to physics, movement and how a game feels to play.</p>
           <div class="btn-row">
-            <a class="btn btn-primary" href="#proyecto">Ver mi proyecto</a>
-            <a class="btn" href="#contacto">Contacto</a>
+            <a class="btn btn-primary" href="#proyectos" data-i18n="hero_cta_projects">View my projects</a>
+            <a class="btn" href="#contacto" data-i18n="hero_cta_contact">Contact</a>
           </div>
         </div>
 
         <!-- Mini simulación de física: guiño a tu perfil de ingeniero mecánico -->
-        
+      </div>
     </section>
 
-    <section class="block" id="proyecto">
+    <!-- Proyecto 1 -->
+    <section class="block" id="proyectos">
       <div class="wrap">
         <h2>Corre Tanque</h2>
 
         <article class="project">
           <figure class="project-shot">
-            <!-- EDITAR: guarda una captura de tu juego como assets/captura.png (16:10 va bien) -->
-            <img src="assets/mundocompleto.png" alt="Agrega aquí una captura de tu juego" width="640" height="400">
+            <img src="assets/mundocompleto.png" alt="Screenshot of Corre Tanque" data-i18n-alt="shot_corre_tanque" width="640" height="400">
           </figure>
 
           <div class="project-body">
-            <!-- EDITAR: nombre del juego -->
-            <h3>Descripción</h3>
-            <!-- EDITAR: 2 frases: de qué trata, el género y qué reto técnico resolviste -->
-            <p>Tu principal objetivo es derribar al avión mientras esquivas obstaculos a lo largo de la via</p>
+            <h3 data-i18n="description">Description</h3>
+            <p data-i18n="desc_corre_tanque">Your main goal is to shoot down the airplane while dodging obstacles along the road.</p>
 
-            <!-- EDITAR: 2 o 3 cosas concretas que programaste tú -->
-            <ul class="does">Tareas Realizadas
-              <li>Movimiento del jugador.</li>
-              <li>IA enemigo.</li>
-              <li>Deteccion de colisiones</li>
-              <li>Diseño del mundo</li>
-            </ul>
+            <div>
+              <p class="does-title" data-i18n="tasks">Tasks completed</p>
+              <ul class="does">
+                <li data-i18n="task_player">Player movement</li>
+                <li data-i18n="task_ai">Enemy AI</li>
+                <li data-i18n="task_collisions">Collision detection</li>
+                <li data-i18n="task_world">World design</li>
+              </ul>
+            </div>
 
-            <!-- EDITAR: tecnologías reales del proyecto -->
-            <ul class="tags" aria-label="Tecnologías">
+            <ul class="tags" aria-label="Technologies" data-i18n-label="tech_label">
               <li>Unity</li>
               <li>C#</li>
             </ul>
 
             <div class="btn-row" style="margin-top: auto;">
-              <!-- EDITAR: URL exacta de tu repositorio de videojuegos en GitHub -->
-              <a class="btn btn-primary" href="https://github.com/Rich940813/ProyectoCarro" target="_blank" rel="noopener">Ver código en GitHub</a>
-              <!-- OPCIONAL: si publicas una versión jugable, quita los comentarios de esta línea
-              <a class="btn" href="https://TU-USUARIO.itch.io/TU-JUEGO" target="_blank" rel="noopener">Jugar</a>
-              -->
+              <a class="btn btn-primary" href="https://github.com/Rich940813/ProyectoCarro" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-     <section class="block" id="proyecto">
+    <!-- Proyecto 2 -->
+    <section class="block">
       <div class="wrap">
         <h2>MagiFlux</h2>
 
         <article class="project">
           <figure class="project-shot">
-            <!-- EDITAR: guarda una captura de tu juego como assets/captura.png (16:10 va bien) -->
-            <img src="assets/MagiFlux.png" alt="Agrega aquí una captura de tu juego" width="640" height="400">
+            <img src="assets/MagiFlux.png" alt="Screenshot of MagiFlux" data-i18n-alt="shot_magiflux" width="640" height="400">
           </figure>
 
           <div class="project-body">
-            <!-- EDITAR: nombre del juego -->
-            <h3>Descripción</h3>
-            <!-- EDITAR: 2 frases: de qué trata, el género y qué reto técnico resolviste -->
-            <p>Juego de Arcade en el que debes obtener la mayor cantidad de puntos y evitar los objetos que te causan daño</p>
+            <h3 data-i18n="description">Description</h3>
+            <p data-i18n="desc_magiflux">Arcade game where you score as many points as possible while avoiding the objects that damage you.</p>
 
-            <!-- EDITAR: 2 o 3 cosas concretas que programaste tú -->
-            <ul class="does">Tareas Realizadas
-              <li>Mecanica de clic</li>
-              <li>Aparicion de Elementos en pantalla</li>
-              <li>Deteccion de colisiones</li>
-              <li>Elimición  de objetos fuera de cámara</li>
-            </ul>
+            <div>
+              <p class="does-title" data-i18n="tasks">Tasks completed</p>
+              <ul class="does">
+                <li data-i18n="task_click">Click mechanic</li>
+                <li data-i18n="task_spawn">On-screen element spawning</li>
+                <li data-i18n="task_collisions">Collision detection</li>
+                <li data-i18n="task_offscreen">Removal of off-screen objects</li>
+              </ul>
+            </div>
 
-            <!-- EDITAR: tecnologías reales del proyecto -->
-            <ul class="tags" aria-label="Tecnologías">
+            <ul class="tags" aria-label="Technologies" data-i18n-label="tech_label">
               <li>Unity</li>
               <li>C#</li>
             </ul>
 
             <div class="btn-row" style="margin-top: auto;">
-              <!-- EDITAR: URL exacta de tu repositorio de videojuegos en GitHub -->
-              <a class="btn btn-primary" href="https://github.com/ZyanTG/GameJam_2Gen" target="_blank" rel="noopener">Ver código en GitHub</a>
-              <!-- OPCIONAL: si publicas una versión jugable, quita los comentarios de esta línea
-              <a class="btn" href="https://TU-USUARIO.itch.io/TU-JUEGO" target="_blank" rel="noopener">Jugar</a>
-              -->
+              <a class="btn btn-primary" href="https://github.com/ZyanTG/GameJam_2Gen" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-     <section class="block" id="proyecto">
+    <!-- Proyecto 3 -->
+    <section class="block">
       <div class="wrap">
         <h2>Perdido en la selva</h2>
 
         <article class="project">
           <figure class="project-shot">
-            <!-- EDITAR: guarda una captura de tu juego como assets/captura.png (16:10 va bien) -->
-            <img src="assets/perdidoenlaselva.jpeg" alt="Agrega aquí una captura de tu juego" width="640" height="400">
+            <img src="assets/perdidoenlaselva.jpeg" alt="Screenshot of Perdido en la selva" data-i18n-alt="shot_selva" width="640" height="400">
           </figure>
 
           <div class="project-body">
-            <!-- EDITAR: nombre del juego -->
-            <h3>Descripción</h3>
-            <!-- EDITAR: 2 frases: de qué trata, el género y qué reto técnico resolviste -->
-            <p>Tu principal objetivo es encontrar la salida de la jungla a medida que evitas los obstaculos que te mantienen en el bucle</p>
+            <h3 data-i18n="description">Description</h3>
+            <p data-i18n="desc_selva">Your main goal is to find the way out of the jungle while avoiding the obstacles that keep you stuck in the loop.</p>
 
-            <!-- EDITAR: 2 o 3 cosas concretas que programaste tú -->
-            <ul class="does">Tareas Realizadas
-              <li>Movimiento del jugador.</li>
-              <li>IA enemigo.</li>
-              <li>Deteccion de colisiones</li>
-              <li>Activación de puertas</li>
-            </ul>
+            <div>
+              <p class="does-title" data-i18n="tasks">Tasks completed</p>
+              <ul class="does">
+                <li data-i18n="task_player">Player movement</li>
+                <li data-i18n="task_ai">Enemy AI</li>
+                <li data-i18n="task_collisions">Collision detection</li>
+                <li data-i18n="task_doors">Door activation</li>
+              </ul>
+            </div>
 
-            <!-- EDITAR: tecnologías reales del proyecto -->
-            <ul class="tags" aria-label="Tecnologías">
+            <ul class="tags" aria-label="Technologies" data-i18n-label="tech_label">
               <li>Unity</li>
               <li>C#</li>
             </ul>
 
             <div class="btn-row" style="margin-top: auto;">
-              <!-- EDITAR: URL exacta de tu repositorio de videojuegos en GitHub -->
-              <a class="btn btn-primary" href="https://github.com/Rich940813/GameJAM1" target="_blank" rel="noopener">Ver código en GitHub</a>
-              <!-- OPCIONAL: si publicas una versión jugable, quita los comentarios de esta línea
-              <a class="btn" href="https://TU-USUARIO.itch.io/TU-JUEGO" target="_blank" rel="noopener">Jugar</a>
-              -->
+              <a class="btn btn-primary" href="https://github.com/Rich940813/GameJAM1" target="_blank" rel="noopener" data-i18n="view_code">View code on GitHub</a>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-
-
     <section class="block" id="sobre-mi">
       <div class="wrap about">
         <div>
-          <h2>Sobre mí</h2>
-          <!-- EDITAR: cuéntalo con tus palabras -->
-          <p>Soy ingeniero mecánico. Me di cuenta de que lo que más disfruto de la ingeniería (fuerzas, colisiones, rotación, sistemas que se mueven) es justo lo que hace que un videojuego se sienta bien.</p>
-          <p>Por eso hice cursos de programación y de desarrollo de videojuegos, y ahora construyo proyectos propios para seguir aprendiendo. Busco mi primer puesto como programador en la industria de los videojuegos.</p>
+          <h2 data-i18n="about_title">About me</h2>
+          <p data-i18n="about_p1">I’m a mechanical engineer. I realized that what I enjoy most about engineering (forces, collisions, rotation, moving systems) is exactly what makes a game feel good.</p>
+          <p data-i18n="about_p2">That’s why I took programming and game development courses, and now I build my own projects to keep learning. I’m looking for my first position as a programmer in the video game industry.</p>
         </div>
         <div>
-          <h3>Con qué trabajo</h3>
-          <!-- EDITAR: deja solo lo que realmente manejas -->
-          <ul class="tags" aria-label="Habilidades">
+          <h3 data-i18n="skills_title">What I work with</h3>
+          <ul class="tags" aria-label="Skills" data-i18n-label="skills_label">
             <li>Unity</li>
             <li>C#</li>
-            <li>Física 2D</li>
-            <li>Física 3D</li>
-            <li>Git y GitHub</li>
-            <li>POO</li>
+            <li data-i18n="skill_2d">2D Physics</li>
+            <li data-i18n="skill_3d">3D Physics</li>
+            <li>Git &amp; GitHub</li>
+            <li data-i18n="skill_oop">OOP</li>
           </ul>
         </div>
       </div>
@@ -303,11 +290,10 @@
 
     <section class="block" id="contacto">
       <div class="wrap">
-        <h2>Hablemos</h2>
-        <p>Si tienes una oportunidad, una práctica o quieres darme feedback sobre mi juego, escríbeme.</p>
+        <h2 data-i18n="contact_title">Let’s talk</h2>
+        <p data-i18n="contact_text">If you have an opportunity or an internship, or you’d like to give me feedback on my games, write to me.</p>
         <ul class="contact-list">
-          <!-- EDITAR: tus datos reales -->
-          <li><a href="mailto:rarenas1308@gmail.com">Correo: rarenas1308@gmail.com</a></li>
+          <li><a href="mailto:rarenas1308@gmail.com"><span data-i18n="email_label">Email:</span> rarenas1308@gmail.com</a></li>
           <li><a href="https://www.linkedin.com/in/richard-alfredo-arenas-pizarro" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
       </div>
@@ -319,6 +305,116 @@
     <div class="wrap">© 2026 Richard Arenas</div>
   </footer>
 
+  <script>
+    // ---------------------------------------------------------------
+    // Idiomas: inglés por defecto. Cada clave tiene su texto en en/es.
+    // Para cambiar un texto, edítalo aquí (no en el HTML).
+    // ---------------------------------------------------------------
+    const DEFAULT_LANG = "en";
+
+    const i18n = {
+      page_title:        { en: "Richard Arenas - Game programmer", es: "Richard Arenas - Programador de videojuegos" },
+      meta_desc:         { en: "Portfolio of Richard Arenas, game developer with Unity and C#.", es: "Portafolio de Richard Arenas, diseñador de videojuegos con Unity y C#." },
+
+      nav_label:         { en: "Main", es: "Principal" },
+      nav_projects:      { en: "Projects", es: "Proyectos" },
+      nav_about:         { en: "About me", es: "Sobre mí" },
+      nav_contact:       { en: "Contact", es: "Contacto" },
+
+      hero_title:        { en: "Game designer with Unity and C#.", es: "Diseñador de videojuegos en Unity y C#." },
+      hero_text:         { en: "I’m just starting out in the industry and I build my projects with Unity and C#. I’m interested in everything related to physics, movement and how a game feels to play.",
+                           es: "Estoy empezando en la industria y construyo mis proyectos con Unity y C#. Me interesa todo lo que tiene que ver con física, movimiento y cómo se siente jugar." },
+      hero_cta_projects: { en: "View my projects", es: "Ver mis proyectos" },
+      hero_cta_contact:  { en: "Contact", es: "Contacto" },
+
+      description:       { en: "Description", es: "Descripción" },
+      tasks:             { en: "Tasks completed", es: "Tareas realizadas" },
+      tech_label:        { en: "Technologies", es: "Tecnologías" },
+      view_code:         { en: "View code on GitHub", es: "Ver código en GitHub" },
+
+      desc_corre_tanque: { en: "Your main goal is to shoot down the airplane while dodging obstacles along the road.",
+                           es: "Tu principal objetivo es derribar al avión mientras esquivas obstáculos a lo largo de la vía." },
+      desc_magiflux:     { en: "Arcade game where you score as many points as possible while avoiding the objects that damage you.",
+                           es: "Juego de arcade en el que debes obtener la mayor cantidad de puntos y evitar los objetos que te causan daño." },
+      desc_selva:        { en: "Your main goal is to find the way out of the jungle while avoiding the obstacles that keep you stuck in the loop.",
+                           es: "Tu principal objetivo es encontrar la salida de la jungla a medida que evitas los obstáculos que te mantienen en el bucle." },
+
+      shot_corre_tanque: { en: "Screenshot of Corre Tanque", es: "Captura de Corre Tanque" },
+      shot_magiflux:     { en: "Screenshot of MagiFlux", es: "Captura de MagiFlux" },
+      shot_selva:        { en: "Screenshot of Perdido en la selva", es: "Captura de Perdido en la selva" },
+
+      task_player:       { en: "Player movement", es: "Movimiento del jugador" },
+      task_ai:           { en: "Enemy AI", es: "IA enemigo" },
+      task_collisions:   { en: "Collision detection", es: "Detección de colisiones" },
+      task_world:        { en: "World design", es: "Diseño del mundo" },
+      task_click:        { en: "Click mechanic", es: "Mecánica de clic" },
+      task_spawn:        { en: "On-screen element spawning", es: "Aparición de elementos en pantalla" },
+      task_offscreen:    { en: "Removal of off-screen objects", es: "Eliminación de objetos fuera de cámara" },
+      task_doors:        { en: "Door activation", es: "Activación de puertas" },
+
+      about_title:       { en: "About me", es: "Sobre mí" },
+      about_p1:          { en: "I’m a mechanical engineer. I realized that what I enjoy most about engineering (forces, collisions, rotation, moving systems) is exactly what makes a game feel good.",
+                           es: "Soy ingeniero mecánico. Me di cuenta de que lo que más disfruto de la ingeniería (fuerzas, colisiones, rotación, sistemas que se mueven) es justo lo que hace que un videojuego se sienta bien." },
+      about_p2:          { en: "That’s why I took programming and game development courses, and now I build my own projects to keep learning. I’m looking for my first position as a programmer in the video game industry.",
+                           es: "Por eso hice cursos de programación y de desarrollo de videojuegos, y ahora construyo proyectos propios para seguir aprendiendo. Busco mi primer puesto como programador en la industria de los videojuegos." },
+      skills_title:      { en: "What I work with", es: "Con qué trabajo" },
+      skills_label:      { en: "Skills", es: "Habilidades" },
+      skill_2d:          { en: "2D Physics", es: "Física 2D" },
+      skill_3d:          { en: "3D Physics", es: "Física 3D" },
+      skill_oop:         { en: "OOP", es: "POO" },
+
+      contact_title:     { en: "Let’s talk", es: "Hablemos" },
+      contact_text:      { en: "If you have an opportunity or an internship, or you’d like to give me feedback on my games, write to me.",
+                           es: "Si tienes una oportunidad, una práctica o quieres darme feedback sobre mis juegos, escríbeme." },
+      email_label:       { en: "Email:", es: "Correo:" }
+    };
+
+    const toggle = document.getElementById("lang-toggle");
+
+    function t(key, lang) {
+      return i18n[key] ? i18n[key][lang] : undefined;
+    }
+
+    function applyLang(lang) {
+      document.documentElement.lang = lang;
+      document.title = t("page_title", lang);
+
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var text = t(el.dataset.i18n, lang);
+        if (text !== undefined) el.textContent = text;
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+        var text = t(el.dataset.i18nAlt, lang);
+        if (text !== undefined) el.alt = text;
+      });
+      document.querySelectorAll("[data-i18n-label]").forEach(function (el) {
+        var text = t(el.dataset.i18nLabel, lang);
+        if (text !== undefined) el.setAttribute("aria-label", text);
+      });
+      document.querySelectorAll("[data-i18n-content]").forEach(function (el) {
+        var text = t(el.dataset.i18nContent, lang);
+        if (text !== undefined) el.setAttribute("content", text);
+      });
+
+      // El botón muestra el idioma al que vas a cambiar
+      var next = lang === "en" ? "es" : "en";
+      toggle.textContent = next === "es" ? "Español" : "English";
+      toggle.lang = next;
+      toggle.setAttribute("aria-label", next === "es" ? "Cambiar a español" : "Switch to English");
+      toggle.dataset.next = next;
+
+      try { localStorage.setItem("lang", lang); } catch (e) { /* sin almacenamiento: no pasa nada */ }
+    }
+
+    toggle.addEventListener("click", function () {
+      applyLang(toggle.dataset.next);
+    });
+
+    // Al cargar: usa el idioma guardado; si no hay, inglés
+    var saved = null;
+    try { saved = localStorage.getItem("lang"); } catch (e) {}
+    applyLang(saved === "es" || saved === "en" ? saved : DEFAULT_LANG);
+  </script>
 
 </body>
 </html>
